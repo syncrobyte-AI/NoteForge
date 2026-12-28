@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+dist-backend/
+build/
+*.spec.bak
+
+# Node / Electron / Frontend
+node_modules/
+dist/
+dist-electron/
+release/
+
+# Staged static binaries (populated by scripts/prepare-ffmpeg.ps1)
+resources/bin/ffmpeg.exe
+
+# Logs & local runtime state
+*.log
+.DS_Store
+Thumbs.db

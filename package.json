@@ -1,0 +1,39 @@
+{
+  "name": "noteforge",
+  "version": "1.0.0",
+  "description": "NoteForge — Local-First Audio-to-MIDI & MusicXML Desktop Studio",
+  "author": "SYNCROBYTE / Lanre Adagba <syncrobyte@outlook.com>",
+  "license": "MIT",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:web": "vite",
+    "dev:electron": "tsc -p tsconfig.electron.json && electron .",
+    "dev": "concurrently -k \"npm:dev:web\" \"wait-on http://127.0.0.1:5173 && npm:dev:electron\"",
+    "build:web": "tsc --noEmit && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:web && npm run build:electron"
+  },
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "opensheetmusicdisplay": "^1.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.7.3",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.2"
+  }
+}

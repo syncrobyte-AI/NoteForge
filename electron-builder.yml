@@ -1,0 +1,36 @@
+appId: com.syncrobyte.noteforge
+productName: NoteForge
+copyright: Copyright © 2026 SYNCROBYTE / Lanre Adagba
+npmRebuild: false
+nodeGypRebuild: false
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: dist-backend/noteforge-backend
+    to: backend
+  - from: resources/bin/ffmpeg.exe
+    to: bin/ffmpeg.exe
+  - from: resources/icon.ico
+    to: icon.ico
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: NoteForge
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  artifactName: "${productName} Setup ${version}.${ext}"
